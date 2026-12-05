@@ -1,298 +1,173 @@
 /* ==================================
    Hostel Management System
-   Glassmorphism Purple Theme
+   Aqua Ocean Theme
 ================================== */
 
-*{
-    box-sizing:border-box;
-}
-
 :root{
-    --primary:#7c3aed;
-    --secondary:#ec4899;
-    --accent:#06b6d4;
-    --bg:#f4f1ff;
-    --card-bg:rgba(255,255,255,0.8);
-    --text:#2e1065;
+    --primary:#00b4d8;
+    --secondary:#48cae4;
+    --accent:#0077b6;
+    --bg:#f0fbff;
+    --card:#ffffff;
+    --text:#023047;
     --muted:#6b7280;
+    --border:#d6f0f7;
     --success:#16a34a;
     --danger:#dc2626;
-    --border:rgba(255,255,255,.3);
 }
 
 body{
     margin:0;
     font-family:'Poppins',sans-serif;
-    background:linear-gradient(135deg,#ede9fe,#fdf2f8);
+    background:var(--bg);
     color:var(--text);
-    min-height:100vh;
 }
 
 /* Navbar */
 
 .navbar{
     background:linear-gradient(
-        90deg,
+        135deg,
         var(--primary),
-        var(--secondary)
+        var(--accent)
     );
     padding:18px 0;
-    box-shadow:0 8px 25px rgba(124,58,237,.25);
+    box-shadow:0 4px 20px rgba(0,180,216,.25);
 }
 
 .navbar-brand{
-    color:#fff !important;
+    color:white !important;
     font-size:24px;
     font-weight:700;
-    letter-spacing:1px;
 }
 
-/* Main */
-
-.main-container{
-    padding:35px 0;
-}
+/* Title */
 
 .page-title{
+    color:var(--accent);
     font-size:32px;
     font-weight:800;
-    color:var(--primary);
-    margin-bottom:25px;
 }
 
-/* Dashboard Cards */
+/* Cards */
 
 .dashboard-card{
-    padding:25px;
-    border-radius:22px;
-    background:var(--card-bg);
-    backdrop-filter:blur(12px);
-    border:1px solid var(--border);
-    box-shadow:0 10px 30px rgba(124,58,237,.15);
-    transition:.3s ease;
+    background:white;
+    border:none;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+    transition:.3s;
 }
 
 .dashboard-card:hover{
-    transform:translateY(-8px);
+    transform:translateY(-6px);
 }
 
 .dashboard-card h6{
     color:var(--muted);
-    text-transform:uppercase;
-    letter-spacing:1px;
 }
 
 .dashboard-card h2{
+    color:var(--accent);
     font-size:36px;
     font-weight:800;
-    color:var(--primary);
 }
-
-/* Content cards */
 
 .content-card{
-    background:var(--card-bg);
-    backdrop-filter:blur(10px);
-    border-radius:20px;
-    padding:25px;
-    border:1px solid var(--border);
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-}
-
-.content-card h4{
-    color:var(--primary);
-    font-weight:700;
-}
-
-/* Report cards */
-
-.report-card{
-    padding:20px;
-    border-radius:18px;
     background:white;
-    border:none;
-    box-shadow:0 6px 20px rgba(124,58,237,.08);
-    transition:.3s;
-}
-
-.report-card:hover{
-    transform:scale(1.03);
-    box-shadow:0 10px 30px rgba(236,72,153,.18);
-}
-
-.report-card h5{
-    color:var(--primary);
-    font-weight:700;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
 }
 
 /* Inputs */
 
 .form-control,
 .form-select{
-    border:2px solid #ddd6fe;
+    border:2px solid #dbeafe;
     border-radius:12px;
-    min-height:48px;
+    min-height:45px;
 }
 
 .form-control:focus,
 .form-select:focus{
     border-color:var(--primary);
-    box-shadow:0 0 0 4px rgba(124,58,237,.15);
+    box-shadow:0 0 0 4px rgba(72,202,228,.2);
 }
 
 .form-label{
+    color:var(--accent);
     font-weight:600;
-    color:var(--primary);
 }
 
 /* Buttons */
 
-.btn{
-    border-radius:12px;
-    padding:10px 20px;
-    font-weight:600;
-    transition:.3s;
-}
-
 .btn-primary{
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
+    background:var(--primary);
     border:none;
+    border-radius:12px;
 }
 
 .btn-primary:hover{
-    transform:translateY(-2px);
-    opacity:.92;
+    background:var(--accent);
 }
 
 .btn-success{
-    background:linear-gradient(
-        90deg,
-        #16a34a,
-        #22c55e
-    );
+    background:#2ec4b6;
     border:none;
 }
 
-/* Table */
+/* Tables */
 
 .table{
-    background:#fff;
-    border-radius:15px;
-    overflow:hidden;
+    background:white;
 }
 
 .table thead th{
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
-    color:#fff;
+    background:var(--primary);
+    color:white;
     border:none;
-    padding:15px;
 }
 
-.table tbody tr{
-    transition:.2s;
+.table-hover tbody tr:hover{
+    background:#eefcff;
 }
 
-.table tbody tr:hover{
-    background:#f5f3ff;
+/* Report Cards */
+
+.report-card{
+    background:linear-gradient(
+        135deg,
+        #ffffff,
+        #f4fdff
+    );
+    border:1px solid #d6f0f7;
+    border-radius:16px;
+    padding:20px;
 }
 
-.table tbody td{
-    padding:14px;
-}
-
-/* Badges */
-
-.pending-amount{
-    color:var(--danger);
-    font-weight:700;
-}
-
-.paid-amount{
-    color:var(--success);
-    font-weight:700;
-}
-
-/* Icons */
-
-.delete-icon,
-.success-icon{
-    width:70px;
-    height:70px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:32px;
-    margin:auto;
-}
-
-.delete-icon{
-    background:#fee2e2;
-    color:var(--danger);
-}
-
-.success-icon{
-    background:#dcfce7;
-    color:var(--success);
+.report-card:hover{
+    border-color:var(--primary);
 }
 
 /* Modal */
 
 .modal-content{
     border:none;
-    border-radius:24px;
-    overflow:hidden;
-    backdrop-filter:blur(12px);
+    border-radius:20px;
 }
 
 .modal-header{
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
+    background:var(--primary);
     color:white;
-}
-
-.modal-header .btn-close{
-    filter:invert(1);
 }
 
 /* Footer */
 
 footer{
-    margin-top:30px;
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
+    background:var(--accent);
     color:white;
     text-align:center;
     padding:18px;
-}
-
-/* Mobile */
-
-@media(max-width:768px){
-
-    .page-title{
-        font-size:26px;
-    }
-
-    .dashboard-card h2{
-        font-size:28px;
-    }
-
-    .navbar-brand{
-        font-size:20px;
-    }
 }
