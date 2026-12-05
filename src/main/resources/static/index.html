@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <span class="navbar-brand fw-bold">Hostel Management System</span>
+    </div>
+</nav>
+
+<div class="container main-container">
+    <h2 class="page-title">Dashboard</h2>
+
+    <!-- Dashboard -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h6>Total Students</h6>
+                <h2 id="totalStudents">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h6>Total Rooms</h6>
+                <h2 id="totalRooms">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h6>Total Pending Fees</h6>
+                <h2 id="totalPendingFees">₹0</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Details -->
+    <div class="content-card mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h4>Student Details</h4>
+            <button class="btn btn-primary" onclick="openAddModal()">
+                + Add Student
+            </button>
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="form-control mb-3"
+            placeholder="Search by student name or room number"
+            oninput="searchStudents()">
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Room Number</th>
+                        <th>Admission Date</th>
+                        <th>Total Fees</th>
+                        <th>Fees Paid</th>
+                        <th>Pending Fees</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <tr>
+                        <td colspan="8" class="text-center">Loading students...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pending Fee Students -->
+    <div class="content-card mb-4">
+        <h4>Pending Fee Students</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Room Number</th>
+                        <th>Pending Fees</th>
+                    </tr>
+                </thead>
+                <tbody id="pendingTableBody">
+                    <tr>
+                        <td colspan="3" class="text-center">No records available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Student Reports -->
+    <div class="content-card mb-4">
+        <h4 class="mb-3">Student Reports</h4>
+
+        <div class="row g-3">
+            <!-- Pending Report -->
+            <div class="col-lg-4">
+                <div class="report-card">
+                    <h5>Pending Fees Report</h5>
+                    <p>View students who have unpaid hostel fees.</p>
+                    <button class="btn btn-primary w-100" onclick="pendingReport()">
+                        View Pending Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Room Report -->
+            <div class="col-lg-4">
+                <div class="report-card">
+                    <h5>Room Occupants Report</h5>
+
+                    <label for="roomNumber" class="form-label">Select Room Number</label>
+                    <select id="roomNumber" class="form-select" required>
+                        <option value="">Select Room</option>
+                    </select>
+
+                    <p id="roomError" class="error-message"></p>
+
+                    <button class="btn btn-primary w-100" onclick="roomReport()">
+                        View Room Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admission Report -->
+            <div class="col-lg-4">
+                <div class="report-card">
+                    <h5>Admission Report</h5>
+
+                    <label for="startDate" class="form-label">Start Date</label>
+                    <input type="date" id="startDate" class="form-control">
+                    <p id="startDateError" class="error-message"></p>
+
+                    <label for="endDate" class="form-label">End Date</label>
+                    <input type="date" id="endDate" class="form-control">
+                    <p id="endDateError" class="error-message"></p>
+                    <p id="dateRangeError" class="error-message"></p>
+
+                    <button class="btn btn-primary w-100" onclick="admissionReport()">
+                        View Admission Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Results -->
+    <div class="content-card mb-4">
+        <h4 id="reportTitle">Report Results</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Room Number</th>
+                        <th>Admission Date</th>
+                        <th>Total Fees</th>
+                        <th>Fees Paid</th>
+                        <th>Pending Fees</th>
+                    </tr>
+                </thead>
+                <tbody id="reportTableBody">
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            Select a report to view details.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add / Edit Student Modal -->
+<div class="modal fade" id="studentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="studentModalTitle">Add Student</h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="studentForm">
+                    <input type="hidden" id="studentId">
+
+                    <label for="studentName" class="form-label">Student Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        class="form-control mb-3"
+                        required>
+
+                    <!-- Room Number is a SELECT dropdown, not a text input -->
+                    <label for="studentRoom" class="form-label">Room Number</label>
+                    <select
+                        id="studentRoom"
+                        class="form-select mb-3"
+                        required>
+                        <option value="">Select Room</option>
+                    </select>
+
+                    <label for="admissionDate" class="form-label">Admission Date</label>
+                    <input
+                        type="date"
+                        id="admissionDate"
+                        class="form-control mb-3"
+                        required>
+
+                    <label for="totalFees" class="form-label">Total Fees</label>
+                    <input
+                        type="number"
+                        id="totalFees"
+                        class="form-control mb-3"
+                        min="0"
+                        step="0.01"
+                        required>
+
+                    <label for="feesPaid" class="form-label">Fees Paid</label>
+                    <input
+                        type="number"
+                        id="feesPaid"
+                        class="form-control mb-3"
+                        min="0"
+                        step="0.01"
+                        required>
+
+                    <label for="pendingFees" class="form-label">Pending Fees</label>
+                    <input
+                        type="number"
+                        id="pendingFees"
+                        class="form-control mb-3"
+                        readonly>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Save Student
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+            <div class="modal-body p-4">
+                <div class="delete-icon">!</div>
+                <h4>Are you sure?</h4>
+                <p>Do you want to delete this student record?</p>
+
+                <button class="btn btn-secondary me-2" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+                <button class="btn btn-danger" onclick="deleteStudent()">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Message Modal -->
+<div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-4">
+            <div class="success-icon">✓</div>
+            <h4 id="successTitle">Success!</h4>
+            <p id="successMessage">Operation completed successfully.</p>
+
+            <button class="btn btn-success px-4" data-bs-dismiss="modal">
+                OK
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-3">
+    Hostel Management System
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Populate both dropdowns with 100 rooms: 101A–150B -->
+<script>
+    function populateRoomDropdown(dropdownId) {
+        const dropdown = document.getElementById(dropdownId);
+
+        for (let room = 101; room <= 150; room++) {
+            for (const letter of ["A", "B"]) {
+                const roomNumber = `${room}${letter}`;
+                const option = document.createElement("option");
+
+                option.value = roomNumber;
+                option.textContent = roomNumber;
+                dropdown.appendChild(option);
+            }
+        }
+    }
+
+    populateRoomDropdown("roomNumber");
+    populateRoomDropdown("studentRoom");
+</script>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
