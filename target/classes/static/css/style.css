@@ -1,63 +1,67 @@
 /* ==================================
    Hostel Management System
-   Dark Neon Cyber Theme
+   Aqua Ocean Theme
 ================================== */
 
 :root{
-    --bg:#0a0f1f;
-    --card:#121a2b;
-    --primary:#00e5ff;
-    --secondary:#7c3aed;
-    --success:#00ff88;
-    --danger:#ff3b5c;
-    --text:#e5e7eb;
-    --muted:#94a3b8;
-    --border:#1e293b;
+    --primary:#00b4d8;
+    --secondary:#48cae4;
+    --accent:#0077b6;
+    --bg:#f0fbff;
+    --card:#ffffff;
+    --text:#023047;
+    --muted:#6b7280;
+    --border:#d6f0f7;
+    --success:#16a34a;
+    --danger:#dc2626;
 }
 
 body{
     margin:0;
+    font-family:'Poppins',sans-serif;
     background:var(--bg);
     color:var(--text);
-    font-family:'Segoe UI',sans-serif;
 }
 
 /* Navbar */
+
 .navbar{
-    background:#08101f;
-    border-bottom:2px solid var(--primary);
-    box-shadow:0 0 20px rgba(0,229,255,.3);
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--accent)
+    );
+    padding:18px 0;
+    box-shadow:0 4px 20px rgba(0,180,216,.25);
 }
 
 .navbar-brand{
-    color:var(--primary)!important;
+    color:white !important;
     font-size:24px;
     font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:2px;
 }
 
 /* Title */
+
 .page-title{
-    color:var(--primary);
+    color:var(--accent);
     font-size:32px;
     font-weight:800;
-    text-shadow:0 0 12px rgba(0,229,255,.5);
 }
 
-/* Dashboard Cards */
+/* Cards */
+
 .dashboard-card{
-    background:var(--card);
-    border:1px solid var(--primary);
-    border-radius:15px;
-    padding:25px;
+    background:white;
+    border:none;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
     transition:.3s;
-    box-shadow:0 0 15px rgba(0,229,255,.15);
 }
 
 .dashboard-card:hover{
     transform:translateY(-6px);
-    box-shadow:0 0 25px rgba(0,229,255,.5);
 }
 
 .dashboard-card h6{
@@ -65,107 +69,105 @@ body{
 }
 
 .dashboard-card h2{
-    color:var(--primary);
+    color:var(--accent);
     font-size:36px;
     font-weight:800;
 }
 
-/* Content Card */
 .content-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:15px;
-    padding:25px;
-}
-
-.content-card h4{
-    color:var(--primary);
+    background:white;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
 }
 
 /* Inputs */
+
 .form-control,
 .form-select{
-    background:#0f172a;
-    color:white;
-    border:1px solid #334155;
-    border-radius:10px;
+    border:2px solid #dbeafe;
+    border-radius:12px;
+    min-height:45px;
 }
 
 .form-control:focus,
 .form-select:focus{
-    background:#0f172a;
-    color:white;
     border-color:var(--primary);
-    box-shadow:0 0 12px rgba(0,229,255,.4);
+    box-shadow:0 0 0 4px rgba(72,202,228,.2);
+}
+
+.form-label{
+    color:var(--accent);
+    font-weight:600;
 }
 
 /* Buttons */
+
 .btn-primary{
     background:var(--primary);
     border:none;
-    color:black;
-    font-weight:700;
+    border-radius:12px;
 }
 
 .btn-primary:hover{
-    background:#00c8e0;
-    box-shadow:0 0 15px var(--primary);
+    background:var(--accent);
 }
 
 .btn-success{
-    background:var(--success);
-    color:black;
-    font-weight:700;
+    background:#2ec4b6;
+    border:none;
 }
 
-/* Table */
+/* Tables */
+
 .table{
-    color:white;
-    background:var(--card);
+    background:white;
 }
 
 .table thead th{
-    background:#111827;
-    color:var(--primary);
-    border-bottom:2px solid var(--primary);
-}
-
-.table tbody tr{
-    border-color:#1e293b;
+    background:var(--primary);
+    color:white;
+    border:none;
 }
 
 .table-hover tbody tr:hover{
-    background:#172033;
+    background:#eefcff;
 }
 
-/* Amounts */
-.pending-amount{
-    color:var(--danger);
-    text-shadow:0 0 8px rgba(255,59,92,.5);
+/* Report Cards */
+
+.report-card{
+    background:linear-gradient(
+        135deg,
+        #ffffff,
+        #f4fdff
+    );
+    border:1px solid #d6f0f7;
+    border-radius:16px;
+    padding:20px;
 }
 
-.paid-amount{
-    color:var(--success);
-    text-shadow:0 0 8px rgba(0,255,136,.5);
+.report-card:hover{
+    border-color:var(--primary);
 }
 
 /* Modal */
+
 .modal-content{
-    background:var(--card);
-    color:white;
-    border:1px solid var(--primary);
+    border:none;
+    border-radius:20px;
 }
 
 .modal-header{
-    background:#08101f;
-    color:var(--primary);
+    background:var(--primary);
+    color:white;
 }
 
 /* Footer */
+
 footer{
-    background:#08101f;
-    color:var(--primary);
+    background:var(--accent);
+    color:white;
     text-align:center;
-    padding:15px;
-    border-top:2px solid var(--primary);
+    padding:18px;
 }
