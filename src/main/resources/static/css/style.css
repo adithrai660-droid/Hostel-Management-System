@@ -1,298 +1,171 @@
 /* ==================================
    Hostel Management System
-   Glassmorphism Purple Theme
+   Dark Neon Cyber Theme
 ================================== */
 
-*{
-    box-sizing:border-box;
-}
-
 :root{
-    --primary:#7c3aed;
-    --secondary:#ec4899;
-    --accent:#06b6d4;
-    --bg:#f4f1ff;
-    --card-bg:rgba(255,255,255,0.8);
-    --text:#2e1065;
-    --muted:#6b7280;
-    --success:#16a34a;
-    --danger:#dc2626;
-    --border:rgba(255,255,255,.3);
+    --bg:#0a0f1f;
+    --card:#121a2b;
+    --primary:#00e5ff;
+    --secondary:#7c3aed;
+    --success:#00ff88;
+    --danger:#ff3b5c;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+    --border:#1e293b;
 }
 
 body{
     margin:0;
-    font-family:'Poppins',sans-serif;
-    background:linear-gradient(135deg,#ede9fe,#fdf2f8);
+    background:var(--bg);
     color:var(--text);
-    min-height:100vh;
+    font-family:'Segoe UI',sans-serif;
 }
 
 /* Navbar */
-
 .navbar{
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
-    padding:18px 0;
-    box-shadow:0 8px 25px rgba(124,58,237,.25);
+    background:#08101f;
+    border-bottom:2px solid var(--primary);
+    box-shadow:0 0 20px rgba(0,229,255,.3);
 }
 
 .navbar-brand{
-    color:#fff !important;
+    color:var(--primary)!important;
     font-size:24px;
     font-weight:700;
-    letter-spacing:1px;
+    text-transform:uppercase;
+    letter-spacing:2px;
 }
 
-/* Main */
-
-.main-container{
-    padding:35px 0;
-}
-
+/* Title */
 .page-title{
+    color:var(--primary);
     font-size:32px;
     font-weight:800;
-    color:var(--primary);
-    margin-bottom:25px;
+    text-shadow:0 0 12px rgba(0,229,255,.5);
 }
 
 /* Dashboard Cards */
-
 .dashboard-card{
+    background:var(--card);
+    border:1px solid var(--primary);
+    border-radius:15px;
     padding:25px;
-    border-radius:22px;
-    background:var(--card-bg);
-    backdrop-filter:blur(12px);
-    border:1px solid var(--border);
-    box-shadow:0 10px 30px rgba(124,58,237,.15);
-    transition:.3s ease;
+    transition:.3s;
+    box-shadow:0 0 15px rgba(0,229,255,.15);
 }
 
 .dashboard-card:hover{
-    transform:translateY(-8px);
+    transform:translateY(-6px);
+    box-shadow:0 0 25px rgba(0,229,255,.5);
 }
 
 .dashboard-card h6{
     color:var(--muted);
-    text-transform:uppercase;
-    letter-spacing:1px;
 }
 
 .dashboard-card h2{
+    color:var(--primary);
     font-size:36px;
     font-weight:800;
-    color:var(--primary);
 }
 
-/* Content cards */
-
+/* Content Card */
 .content-card{
-    background:var(--card-bg);
-    backdrop-filter:blur(10px);
-    border-radius:20px;
-    padding:25px;
+    background:var(--card);
     border:1px solid var(--border);
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    border-radius:15px;
+    padding:25px;
 }
 
 .content-card h4{
     color:var(--primary);
-    font-weight:700;
-}
-
-/* Report cards */
-
-.report-card{
-    padding:20px;
-    border-radius:18px;
-    background:white;
-    border:none;
-    box-shadow:0 6px 20px rgba(124,58,237,.08);
-    transition:.3s;
-}
-
-.report-card:hover{
-    transform:scale(1.03);
-    box-shadow:0 10px 30px rgba(236,72,153,.18);
-}
-
-.report-card h5{
-    color:var(--primary);
-    font-weight:700;
 }
 
 /* Inputs */
-
 .form-control,
 .form-select{
-    border:2px solid #ddd6fe;
-    border-radius:12px;
-    min-height:48px;
+    background:#0f172a;
+    color:white;
+    border:1px solid #334155;
+    border-radius:10px;
 }
 
 .form-control:focus,
 .form-select:focus{
+    background:#0f172a;
+    color:white;
     border-color:var(--primary);
-    box-shadow:0 0 0 4px rgba(124,58,237,.15);
-}
-
-.form-label{
-    font-weight:600;
-    color:var(--primary);
+    box-shadow:0 0 12px rgba(0,229,255,.4);
 }
 
 /* Buttons */
-
-.btn{
-    border-radius:12px;
-    padding:10px 20px;
-    font-weight:600;
-    transition:.3s;
-}
-
 .btn-primary{
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
+    background:var(--primary);
     border:none;
+    color:black;
+    font-weight:700;
 }
 
 .btn-primary:hover{
-    transform:translateY(-2px);
-    opacity:.92;
+    background:#00c8e0;
+    box-shadow:0 0 15px var(--primary);
 }
 
 .btn-success{
-    background:linear-gradient(
-        90deg,
-        #16a34a,
-        #22c55e
-    );
-    border:none;
+    background:var(--success);
+    color:black;
+    font-weight:700;
 }
 
 /* Table */
-
 .table{
-    background:#fff;
-    border-radius:15px;
-    overflow:hidden;
+    color:white;
+    background:var(--card);
 }
 
 .table thead th{
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
-    color:#fff;
-    border:none;
-    padding:15px;
+    background:#111827;
+    color:var(--primary);
+    border-bottom:2px solid var(--primary);
 }
 
 .table tbody tr{
-    transition:.2s;
+    border-color:#1e293b;
 }
 
-.table tbody tr:hover{
-    background:#f5f3ff;
+.table-hover tbody tr:hover{
+    background:#172033;
 }
 
-.table tbody td{
-    padding:14px;
-}
-
-/* Badges */
-
+/* Amounts */
 .pending-amount{
     color:var(--danger);
-    font-weight:700;
+    text-shadow:0 0 8px rgba(255,59,92,.5);
 }
 
 .paid-amount{
     color:var(--success);
-    font-weight:700;
-}
-
-/* Icons */
-
-.delete-icon,
-.success-icon{
-    width:70px;
-    height:70px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:32px;
-    margin:auto;
-}
-
-.delete-icon{
-    background:#fee2e2;
-    color:var(--danger);
-}
-
-.success-icon{
-    background:#dcfce7;
-    color:var(--success);
+    text-shadow:0 0 8px rgba(0,255,136,.5);
 }
 
 /* Modal */
-
 .modal-content{
-    border:none;
-    border-radius:24px;
-    overflow:hidden;
-    backdrop-filter:blur(12px);
+    background:var(--card);
+    color:white;
+    border:1px solid var(--primary);
 }
 
 .modal-header{
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
-    color:white;
-}
-
-.modal-header .btn-close{
-    filter:invert(1);
+    background:#08101f;
+    color:var(--primary);
 }
 
 /* Footer */
-
 footer{
-    margin-top:30px;
-    background:linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
-    color:white;
+    background:#08101f;
+    color:var(--primary);
     text-align:center;
-    padding:18px;
-}
-
-/* Mobile */
-
-@media(max-width:768px){
-
-    .page-title{
-        font-size:26px;
-    }
-
-    .dashboard-card h2{
-        font-size:28px;
-    }
-
-    .navbar-brand{
-        font-size:20px;
-    }
+    padding:15px;
+    border-top:2px solid var(--primary);
 }
