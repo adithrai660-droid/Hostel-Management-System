@@ -1,336 +1,298 @@
-/* ================================
+/* ==================================
    Hostel Management System
-   Modern Blue & Teal Theme
-================================ */
+   Glassmorphism Purple Theme
+================================== */
 
-* {
-    box-sizing: border-box;
+*{
+    box-sizing:border-box;
 }
 
-:root {
-    --navy: #102a43;
-    --blue: #2563eb;
-    --blue-dark: #1d4ed8;
-    --teal: #0f766e;
-    --page-bg: #eef4f8;
-    --card-bg: #ffffff;
-    --text: #243b53;
-    --muted: #627d98;
-    --border: #d9e2ec;
-    --danger: #dc2626;
-    --success: #15803d;
+:root{
+    --primary:#7c3aed;
+    --secondary:#ec4899;
+    --accent:#06b6d4;
+    --bg:#f4f1ff;
+    --card-bg:rgba(255,255,255,0.8);
+    --text:#2e1065;
+    --muted:#6b7280;
+    --success:#16a34a;
+    --danger:#dc2626;
+    --border:rgba(255,255,255,.3);
 }
 
-body {
-    margin: 0;
-    background: var(--page-bg);
-    color: var(--text);
-    font-family: "Segoe UI", Arial, sans-serif;
-    line-height: 1.5;
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ede9fe,#fdf2f8);
+    color:var(--text);
+    min-height:100vh;
 }
 
 /* Navbar */
-.navbar {
-    background: linear-gradient(110deg, var(--navy), #164e63);
-    padding: 18px 0;
-    box-shadow: 0 4px 14px rgba(16, 42, 67, 0.18);
+
+.navbar{
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    padding:18px 0;
+    box-shadow:0 8px 25px rgba(124,58,237,.25);
 }
 
-.navbar-brand {
-    color: #ffffff !important;
-    font-size: 23px;
-    letter-spacing: 0.3px;
+.navbar-brand{
+    color:#fff !important;
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:1px;
 }
 
-/* Main page */
-.main-container {
-    padding-top: 32px;
-    padding-bottom: 36px;
+/* Main */
+
+.main-container{
+    padding:35px 0;
 }
 
-.page-title {
-    color: var(--navy);
-    font-size: 30px;
-    font-weight: 750;
-    margin-bottom: 24px;
+.page-title{
+    font-size:32px;
+    font-weight:800;
+    color:var(--primary);
+    margin-bottom:25px;
 }
 
-/* Dashboard cards */
-.dashboard-card {
-    position: relative;
-    overflow: hidden;
-    height: 100%;
-    padding: 24px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--teal);
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(16, 42, 67, 0.07);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Dashboard Cards */
+
+.dashboard-card{
+    padding:25px;
+    border-radius:22px;
+    background:var(--card-bg);
+    backdrop-filter:blur(12px);
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(124,58,237,.15);
+    transition:.3s ease;
 }
 
-.dashboard-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(16, 42, 67, 0.12);
+.dashboard-card:hover{
+    transform:translateY(-8px);
 }
 
-.dashboard-card h6 {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
+.dashboard-card h6{
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
 }
 
-.dashboard-card h2 {
-    color: var(--navy);
-    font-size: 32px;
-    font-weight: 800;
-    margin-top: 12px;
-    margin-bottom: 0;
+.dashboard-card h2{
+    font-size:36px;
+    font-weight:800;
+    color:var(--primary);
 }
 
-/* Content panels */
-.content-card {
-    padding: 24px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(16, 42, 67, 0.06);
+/* Content cards */
+
+.content-card{
+    background:var(--card-bg);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    border:1px solid var(--border);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
-.content-card h4 {
-    color: var(--navy);
-    font-weight: 750;
-    margin-bottom: 18px;
+.content-card h4{
+    color:var(--primary);
+    font-weight:700;
 }
 
 /* Report cards */
-.report-card {
-    height: 100%;
-    padding: 20px;
-    background: #f8fbfd;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+
+.report-card{
+    padding:20px;
+    border-radius:18px;
+    background:white;
+    border:none;
+    box-shadow:0 6px 20px rgba(124,58,237,.08);
+    transition:.3s;
 }
 
-.report-card:hover {
-    border-color: #7dd3c7;
-    transform: translateY(-2px);
+.report-card:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 30px rgba(236,72,153,.18);
 }
 
-.report-card h5 {
-    color: var(--navy);
-    font-weight: 750;
-    margin-bottom: 12px;
+.report-card h5{
+    color:var(--primary);
+    font-weight:700;
 }
 
-.report-card p {
-    color: var(--muted);
-}
+/* Inputs */
 
-/* Inputs and dropdowns */
 .form-control,
-.form-select {
-    min-height: 44px;
-    padding: 10px 12px;
-    color: var(--text);
-    background-color: #ffffff;
-    border: 1px solid #bcccdc;
-    border-radius: 9px;
+.form-select{
+    border:2px solid #ddd6fe;
+    border-radius:12px;
+    min-height:48px;
 }
 
 .form-control:focus,
-.form-select:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+.form-select:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(124,58,237,.15);
 }
 
-.form-label {
-    color: var(--navy);
-    font-weight: 650;
-    margin-bottom: 7px;
+.form-label{
+    font-weight:600;
+    color:var(--primary);
 }
 
 /* Buttons */
-.btn {
-    min-height: 42px;
-    border-radius: 9px;
-    font-weight: 650;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+
+.btn{
+    border-radius:12px;
+    padding:10px 20px;
+    font-weight:600;
+    transition:.3s;
 }
 
-.btn:hover {
-    transform: translateY(-1px);
+.btn-primary{
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    border:none;
 }
 
-.btn-primary {
-    color: #ffffff;
-    background: var(--blue);
-    border-color: var(--blue);
+.btn-primary:hover{
+    transform:translateY(-2px);
+    opacity:.92;
 }
 
-.btn-primary:hover,
-.btn-primary:focus {
-    color: #ffffff;
-    background: var(--blue-dark);
-    border-color: var(--blue-dark);
+.btn-success{
+    background:linear-gradient(
+        90deg,
+        #16a34a,
+        #22c55e
+    );
+    border:none;
 }
 
-.btn-success {
-    background: var(--teal);
-    border-color: var(--teal);
+/* Table */
+
+.table{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
 }
 
-.btn-success:hover {
-    background: #115e59;
-    border-color: #115e59;
+.table thead th{
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color:#fff;
+    border:none;
+    padding:15px;
 }
 
-/* Tables */
-.table-responsive {
-    border-radius: 10px;
+.table tbody tr{
+    transition:.2s;
 }
 
-.table {
-    color: var(--text);
-    margin-bottom: 0;
-    background: #ffffff;
+.table tbody tr:hover{
+    background:#f5f3ff;
 }
 
-.table thead th {
-    padding: 13px 12px;
-    color: #ffffff;
-    background: var(--navy);
-    border-color: #29465f;
-    white-space: nowrap;
-    vertical-align: middle;
-    font-weight: 700;
+.table tbody td{
+    padding:14px;
 }
 
-.table tbody td {
-    padding: 12px;
-    vertical-align: middle;
+/* Badges */
+
+.pending-amount{
+    color:var(--danger);
+    font-weight:700;
 }
 
-.table tbody tr:nth-child(even) {
-    background: #f5f9fc;
+.paid-amount{
+    color:var(--success);
+    font-weight:700;
 }
 
-.table-hover tbody tr:hover {
-    background: #eaf4f8;
-}
+/* Icons */
 
-.pending-amount {
-    color: var(--danger);
-    font-weight: 750;
-}
-
-.paid-amount {
-    color: var(--success);
-    font-weight: 750;
-}
-
-.action-btn {
-    margin: 2px;
-}
-
-/* On-screen validation messages */
-.error-message {
-    color: var(--danger);
-    font-size: 14px;
-    font-weight: 700;
-    text-align: center;
-    margin-top: 6px;
-    margin-bottom: 8px;
-}
-
-.error-message:empty {
-    display: none;
-}
-
-/* Delete and success icons */
 .delete-icon,
-.success-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 66px;
-    height: 66px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    font-size: 35px;
-    font-weight: 800;
+.success-icon{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    margin:auto;
 }
 
-.delete-icon {
-    color: var(--danger);
-    background: #fee2e2;
+.delete-icon{
+    background:#fee2e2;
+    color:var(--danger);
 }
 
-.success-icon {
-    color: var(--success);
-    background: #dcfce7;
+.success-icon{
+    background:#dcfce7;
+    color:var(--success);
 }
 
-/* Modals */
-.modal-content {
-    overflow: hidden;
-    border: none;
-    border-radius: 16px;
-    box-shadow: 0 16px 45px rgba(16, 42, 67, 0.25);
+/* Modal */
+
+.modal-content{
+    border:none;
+    border-radius:24px;
+    overflow:hidden;
+    backdrop-filter:blur(12px);
 }
 
-.modal-header {
-    color: #ffffff;
-    background: var(--navy);
-    border-bottom: none;
+.modal-header{
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color:white;
 }
 
-.modal-header .modal-title {
-    font-weight: 750;
-}
-
-.modal-header .btn-close {
-    filter: invert(1);
-}
-
-.modal-body {
-    padding: 24px;
+.modal-header .btn-close{
+    filter:invert(1);
 }
 
 /* Footer */
-footer {
-    margin-top: 24px;
-    padding: 18px;
-    color: #ffffff;
-    background: var(--navy);
+
+footer{
+    margin-top:30px;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color:white;
+    text-align:center;
+    padding:18px;
 }
 
-/* Responsive layout */
-@media (max-width: 768px) {
-    .main-container {
-        padding-top: 22px;
+/* Mobile */
+
+@media(max-width:768px){
+
+    .page-title{
+        font-size:26px;
     }
 
-    .page-title {
-        font-size: 25px;
+    .dashboard-card h2{
+        font-size:28px;
     }
 
-    .content-card {
-        padding: 16px;
-    }
-
-    .dashboard-card {
-        padding: 18px;
-    }
-
-    .dashboard-card h2 {
-        font-size: 27px;
-    }
-
-    .navbar-brand {
-        font-size: 20px;
+    .navbar-brand{
+        font-size:20px;
     }
 }
