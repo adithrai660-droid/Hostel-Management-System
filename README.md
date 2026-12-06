@@ -121,9 +121,7 @@ ADMISSION REPORT:
 A web-based Hostel Management System developed using **Java, Spring Boot, Spring Data JPA, and MySQL**. The application helps manage hostel-related information through a web interface and backend REST APIs.
 
 ## Live Application
-[
-http://localhost:8080]
-
+[http://localhost:8080](http://localhost:8080)
 
 
 ## Features
