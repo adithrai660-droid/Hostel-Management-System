@@ -122,7 +122,7 @@ A web-based Hostel Management System developed using **Java, Spring Boot, Spring
 
 ## Live Application
 [
-http://localhost:8080
+http://localhost:8080]
 
 
 
