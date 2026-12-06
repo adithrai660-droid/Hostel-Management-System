@@ -47,7 +47,7 @@ Alternatively, set environment variables `DB_URL`, `DB_USERNAME`, and `DB_PASSWO
 Use JDK 17 for the project and configure STS to launch with a supported JDK 17 installation if you encounter Java runtime/module errors.
 
 ## 5. Open the application
-Visit: http://localhost:8080
+Visit: [http://localhost:8080](https://hostel-management-system-production-262526d4.up.railway.app/)
 
 The frontend is served directly by Spring Boot; no separate frontend server is required.
 
