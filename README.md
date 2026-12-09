@@ -91,6 +91,8 @@ Base URL: `/api/v1/hostel-students`
 - Bootstrap is loaded from jsDelivr CDN, so browser internet access is needed for Bootstrap styling and icons.
 - The first Maven build needs internet access to download Spring Boot and MySQL dependencies.
 - Database credentials must match your local MySQL installation.
+
+  
 DASHBOARD:
 <img width="1917" height="955" alt="sb1" src="https://github.com/user-attachments/assets/29669519-09aa-4938-8a53-313098cab9be" />
 
