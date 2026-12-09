@@ -1,4 +1,4 @@
-# Hostel Management System (MySQL Edition)
+# Hostel Management System 
 
 A ready-to-import Spring Boot + Maven project for hostel resident management, using MySQL.
 
